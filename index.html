@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогоднее поздравление от Ерошки</title>
+  <meta name="description" content="Создай персональное новогоднее видеопоздравление от Ерошки.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" data-thumb="assets/backgrounds/site.jpg" style="--img:url('assets/backgrounds/site.jpg')" aria-hidden="true"></div>
+  <canvas id="page-snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true"></div>
+
+  <div class="corner">
+    <button type="button" id="music-toggle" class="round" aria-pressed="false" title="Музыка">🎵</button>
+    <button type="button" id="sound-toggle" class="round" title="Звуки">🔊</button>
+  </div>
+  <nav class="side" aria-label="Ерошка в соцсетях">
+    <a class="round vk" href="https://vk.ru/vesteil" target="_blank" rel="noopener" aria-label="ВКонтакте"><span class="icon" data-icon="assets/icons/vk.svg" style="--icon:url('assets/icons/vk.svg')"></span></a>
+    <a class="round tg" href="https://t.me/eroshka_legends" target="_blank" rel="noopener" aria-label="Telegram"><span class="icon" data-icon="assets/icons/telegram.svg" style="--icon:url('assets/icons/telegram.svg')"></span></a>
+  </nav>
+
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="Ерошка и сластёны. В поисках Деда Мороза">
+  </header>
+
+  <main>
+    <!-- Экран 1: конструктор -->
+    <section id="screen-form" class="screen">
+      <h1>Создай своё новогоднее поздравление!</h1>
+      <p class="lead">Ерошка уже приготовил для тебя маленькое зимнее чудо. Давай сделаем его особенным!</p>
+
+      <div id="countdown" class="countdown" aria-label="До Нового года осталось">
+        <span class="cd-title">До Нового года</span>
+        <span><b id="cd-d">00</b>дней</span><span><b id="cd-h">00</b>часов</span><span><b id="cd-m">00</b>минут</span><span><b id="cd-s">00</b>секунд</span>
+      </div>
+      <p id="holiday" class="countdown" hidden><span class="cd-title">С Новым годом! 🎄</span></p>
+
+      <div class="builder">
+        <div class="hero">
+          <p id="bubble" class="bubble" role="status"></p>
+          <button type="button" id="hero-button" aria-label="Нажми на Ерошку — он что-нибудь выкинет">
+            <canvas id="hero-canvas" width="640" height="790"></canvas>
+          </button>
+        </div>
+
+        <form id="form" class="card" novalidate>
+          <label for="name">Кого поздравляем?</label>
+          <input id="name" type="text" maxlength="20" autocomplete="off" placeholder="Например, Марина" aria-describedby="hint error">
+          <p id="hint" class="hint">Имя появится после слов «С Новым годом»: Маша, Саша, Дима, Марина.</p>
+          <p id="error" class="error" role="alert"></p>
+
+          <fieldset>
+            <legend>Выбери оформление</legend>
+            <div class="themes">
+              <label class="theme"><input type="radio" name="theme" value="magic" checked>
+                <span class="thumb" style="--img:url('assets/backgrounds/magic.jpg')"></span><span class="title">Волшебная зима</span></label>
+              <label class="theme"><input type="radio" name="theme" value="forest">
+                <span class="thumb" style="--img:url('assets/backgrounds/forest.jpg')"></span><span class="title">Новогодний лес</span></label>
+              <label class="theme"><input type="radio" name="theme" value="gold">
+                <span class="thumb" style="--img:url('assets/backgrounds/gold.jpg')"></span><span class="title">Золотое чудо</span></label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn primary" id="create">Создать поздравление ✨</button>
+        </form>
+      </div>
+
+      <div class="wishes">
+        <button type="button" id="wish-btn" class="btn">🎁 Получить пожелание от Ерошки</button>
+        <p id="wish" class="wish" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Экран 2: результат -->
+    <section id="screen-result" class="screen" hidden>
+      <h2 id="result-title">Ерошка колдует над открыткой…</h2>
+      <div class="stage">
+        <canvas id="card-canvas" width="1080" height="1920"></canvas>
+        <video id="preview" playsinline controls loop hidden></video>
+      </div>
+
+      <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p id="status" class="status" role="status"></p>
+
+      <div class="actions">
+        <a id="download" class="btn primary" hidden>Скачать видео</a>
+        <button type="button" id="share" class="btn primary" hidden>Поделиться 💌</button>
+        <button type="button" id="retry" class="btn primary" hidden>Попробовать ещё раз</button>
+        <button type="button" id="rename" class="btn">Изменить имя</button>
+        <button type="button" id="again" class="btn">Создать ещё одно</button>
+      </div>
+      <p class="share-text">Поделись новогодним волшебством с близкими!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ерошка в соцсетях</p>
+    <div class="socials">
+      <a class="btn social vk" href="https://vk.ru/vesteil" target="_blank" rel="noopener"><span class="icon" data-icon="assets/icons/vk.svg" style="--icon:url('assets/icons/vk.svg')"></span>ВКонтакте</a>
+      <a class="btn social tg" href="https://t.me/eroshka_legends" target="_blank" rel="noopener"><span class="icon" data-icon="assets/icons/telegram.svg" style="--icon:url('assets/icons/telegram.svg')"></span>Telegram</a>
+    </div>
+  </footer>
+
+  <script src="mp4.js"></script>
+  <script src="sound.js"></script>
+  <script src="script.js"></script>
+  <script src="hero.js"></script>
+</body>
+</html>
